@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ContruRapid: aplicación para comprar y recibir productos de construcción de forma rápida, segura y organizada." />
+  <title>ContruRapid | Materiales de construcción a un clic</title>
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span>Entrega programada para obra</span>
+    <strong>Compra rápida, pago seguro y soporte especializado</strong>
+  </div>
+
+  <header class="site-header" id="inicio">
+    <a class="brand" href="#inicio" aria-label="Ir al inicio de ContruRapid">
+      <img src="assets/logo.jpg" alt="Logo ContruRapid" />
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-controls="mainNav" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#productos">Productos</a>
+      <a href="#carrito">Carrito</a>
+      <a href="#pasarela">Pagos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <a class="cart-link" href="#carrito" aria-label="Ver carrito">
+      Carrito <span id="cartCount">0</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="hero section-pad">
+      <div class="hero-content reveal">
+        <span class="eyebrow">App para suministro de materiales</span>
+        <h1>Productos para construcción entregados con velocidad de obra.</h1>
+        <p>
+          ContruRapid conecta maestros, ferreterías, contratistas y proveedores para comprar cemento,
+          acero, ladrillos, herramientas, pinturas y elementos de seguridad desde una experiencia digital moderna.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#productos">Ver productos</a>
+          <a class="btn btn-outline" href="#pasarela">Probar pasarela</a>
+        </div>
+        <div class="hero-metrics" aria-label="Métricas de servicio">
+          <div><strong>24/7</strong><span>Pedidos en línea</span></div>
+          <div><strong>35</strong><span>Referencias demo</span></div>
+          <div><strong>3</strong><span>Métodos de pago</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="orbit-card big-card">
+          <span class="construction-icon">▰</span>
+          <h2>Pedido inteligente</h2>
+          <p>Calcula tu carrito, valida stock y simula un pago seguro para tu obra.</p>
+          <ul>
+            <li>Precios actualizados</li>
+            <li>Entrega por ciudad</li>
+            <li>Resumen de compra</li>
+          </ul>
+        </div>
+        <div class="floating-chip chip-one">Cemento</div>
+        <div class="floating-chip chip-two">Acero</div>
+        <div class="floating-chip chip-three">Herramientas</div>
+      </div>
+    </section>
+
+    <section class="features section-pad" aria-label="Beneficios">
+      <article class="feature-card reveal">
+        <span>01</span>
+        <h3>Catálogo dinámico</h3>
+        <p>Filtra por categoría, busca productos y ordena por precio o nombre.</p>
+      </article>
+      <article class="feature-card reveal">
+        <span>02</span>
+        <h3>Carrito persistente</h3>
+        <p>El carrito se guarda en el navegador mientras el cliente termina la compra.</p>
+      </article>
+      <article class="feature-card reveal">
+        <span>03</span>
+        <h3>Pago demo</h3>
+        <p>Flujo visual de pasarela listo para conectar con Mercado Pago, Wompi, Stripe u otro proveedor.</p>
+      </article>
+    </section>
+
+    <section class="section-pad products-section" id="productos">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Catálogo</span>
+        <h2>Productos destacados para tu obra</h2>
+        <p>Selecciona materiales de ferretería y construcción con precios de referencia inspirados en Homecenter y Easy Colombia. Los precios son demostrativos y se pueden conectar a MySQL mediante un backend.</p>
+      </div>
+
+      <div class="shop-toolbar reveal">
+        <label class="search-box">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="Ej: cemento, varilla, tubo, taladro..." />
+        </label>
+        <label>
+          <span>Categoría</span>
+          <select id="categoryFilter">
+            <option value="todos">Todas</option>
+          </select>
+        </label>
+        <label>
+          <span>Proveedor ref.</span>
+          <select id="storeFilter">
+            <option value="todos">Todos</option>
+          </select>
+        </label>
+        <label>
+          <span>Ordenar</span>
+          <select id="sortFilter">
+            <option value="destacado">Destacados</option>
+            <option value="precio-asc">Menor precio</option>
+            <option value="precio-desc">Mayor precio</option>
+            <option value="nombre">Nombre A-Z</option>
+            <option value="proveedor">Proveedor</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="price-reference-note reveal">
+        Catálogo demo con 35 productos. Los valores se muestran en pesos colombianos (COP) y funcionan como precios de referencia para la maqueta; deben validarse antes de vender en producción.
+      </div>
+      <div class="category-pills" id="categoryPills" aria-label="Categorías rápidas"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="section-pad cart-section" id="carrito">
+      <div class="cart-layout">
+        <div class="cart-panel reveal">
+          <div class="section-heading left">
+            <span class="eyebrow">Carrito de compra</span>
+            <h2>Resumen del pedido</h2>
+            <p>Modifica cantidades, elimina productos y confirma el valor antes de pagar.</p>
+          </div>
+          <div id="cartItems" class="cart-items"></div>
+        </div>
+
+        <aside class="summary-card reveal" aria-label="Totales del carrito">
+          <h3>Total del pedido</h3>
+          <div class="summary-line"><span>Subtotal</span><strong id="subtotalText">$0</strong></div>
+          <div class="summary-line"><span>Envío estimado</span><strong id="shippingText">$0</strong></div>
+          <div class="summary-line"><span>IVA estimado</span><strong id="taxText">$0</strong></div>
+          <div class="summary-total"><span>Total</span><strong id="totalText">$0</strong></div>
+          <a class="btn btn-primary full" href="#pasarela" id="goCheckout">Ir al pago</a>
+          <button class="btn btn-light full" type="button" id="clearCart">Vaciar carrito</button>
+          <p class="microcopy">Los precios son demo. Ajusta valores y stock desde <code>js/script.js</code> o desde la base de datos.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-pad checkout-section" id="pasarela">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Pasarela de pagos</span>
+        <h2>Finaliza la compra de manera segura</h2>
+        <p>Formulario demostrativo para validar el flujo de pago. No almacenes datos reales de tarjetas en el frontend.</p>
+      </div>
+
+      <div class="checkout-grid">
+        <form class="payment-form reveal" id="paymentForm">
+          <div class="form-row two">
+            <label>Nombre completo
+              <input name="customerName" type="text" placeholder="Nombre del cliente" required />
+            </label>
+            <label>Correo electrónico
+              <input name="customerEmail" type="email" placeholder="cliente@correo.com" required />
+            </label>
+          </div>
+          <div class="form-row two">
+            <label>Teléfono
+              <input name="customerPhone" type="tel" placeholder="300 000 0000" required />
+            </label>
+            <label>Ciudad de entrega
+              <input name="deliveryCity" type="text" placeholder="Bogotá, Medellín..." required />
+            </label>
+          </div>
+          <label>Dirección de la obra
+            <input name="deliveryAddress" type="text" placeholder="Dirección / referencia de entrega" required />
+          </label>
+
+          <fieldset class="payment-methods">
+            <legend>Método de pago</legend>
+            <label><input type="radio" name="paymentMethod" value="Tarjeta" checked /> Tarjeta crédito / débito</label>
+            <label><input type="radio" name="paymentMethod" value="PSE" /> PSE / transferencia</label>
+            <label><input type="radio" name="paymentMethod" value="Contraentrega" /> Pago contraentrega</label>
+          </fieldset>
+
+          <div class="card-fields" id="cardFields">
+            <div class="form-row two">
+              <label>Número de tarjeta demo
+                <input name="cardNumber" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" />
+              </label>
+              <label>Vencimiento
+                <input name="cardExpiry" placeholder="MM/AA" maxlength="5" />
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary full" type="submit">Simular pago seguro</button>
+          <p class="safe-note">Para producción conecta un backend y un proveedor certificado. Nunca proceses tarjetas directamente desde JavaScript del navegador.</p>
+        </form>
+
+        <aside class="payment-summary reveal">
+          <h3>Orden actual</h3>
+          <div id="checkoutItems" class="checkout-items"></div>
+          <div class="summary-total"><span>Total a pagar</span><strong id="checkoutTotal">$0</strong></div>
+          <div class="security-badges">
+            <span>SSL</span><span>Tokenización</span><span>Factura</span>
+          </div>
+          <div class="order-result" id="orderResult" role="status" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-pad app-section">
+      <div class="app-card reveal">
+        <div>
+          <span class="eyebrow">Próxima etapa</span>
+          <h2>Convierte esta maqueta en una aplicación real</h2>
+          <p>
+            La estructura incluye SQL para usuarios, productos, carritos, pedidos y pagos. El siguiente paso es conectar el frontend con un backend en PHP, Node.js, Laravel o Spring Boot.
+          </p>
+        </div>
+        <a class="btn btn-outline" href="#contacto">Solicitar integración</a>
+      </div>
+    </section>
+
+    <section class="section-pad contact-section" id="contacto">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Contacto</span>
+        <h2>¿Listo para abastecer tu obra?</h2>
+        <p>Formulario visual para captar clientes interesados en la aplicación.</p>
+      </div>
+      <form class="contact-form reveal" id="contactForm">
+        <input name="name" type="text" placeholder="Tu nombre" required />
+        <input name="email" type="email" placeholder="Tu correo" required />
+        <textarea name="message" placeholder="Cuéntanos qué materiales necesitas" rows="4" required></textarea>
+        <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> ContruRapid. Maqueta web responsiva para emprendimiento de construcción.</p>
+    <a href="#inicio">Volver arriba</a>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
